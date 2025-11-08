@@ -103,8 +103,11 @@ function displayPosts(postsToDisplay) {
     });
 }
 
-// Initial display when the script loads
-displayPosts(posts);
+// Initial display when the script loads, but only in a browser environment.
+// This prevents Jest from crashing during module load.
+if (typeof window !== 'undefined') {
+    displayPosts(posts);
+}
 
 // Export core logic functions for unit testing (Task 3)
 // This syntax is necessary for Jest to run in a Node.js environment
