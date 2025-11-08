@@ -12,15 +12,29 @@
     </header>
 
     <main id="app-container">
+        <!-- New section for creating posts (Version 2) -->
+        <section id="post-creation">
+            <h3>Create a New Post</h3>
+            <!-- The handleCreatePost function is called when the button is clicked -->
+            <input type="text" id="post-title" placeholder="Post Title" required><br>
+            <textarea id="post-content" placeholder="Write your content here (Markdown accepted)" required></textarea><br>
+            <button onclick="handleCreatePost()">Publish Post</button>
+        </section>
+
+        <hr>
+
         <h2>Latest Posts</h2>
+        <!-- Posts will be dynamically injected here by script.js -->
         <div id="posts-container">
-            </div>
+            <!-- Posts will appear here -->
+        </div>
     </main>
 
     <footer>
         <p>&copy; 2025 Mini Blog</p>
     </footer>
 
+    <!-- Link the JavaScript file at the end of the body -->
     <script src="script.js"></script>
 </body>
 </html>

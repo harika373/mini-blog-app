@@ -4,26 +4,95 @@ body {
     padding: 0;
     background-color: #f4f4f4;
     color: #333;
+    line-height: 1.6;
 }
 
 header {
-    background-color: #333;
+    background-color: #2c3e50;
     color: white;
-    padding: 1em;
+    padding: 1.5em;
     text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 #app-container {
-    width: 80%;
-    margin: 20px auto;
-    padding: 20px;
+    width: 90%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px 40px;
     background-color: white;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* Post Creation Form Styling */
+#post-creation input[type="text"],
+#post-creation textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for width to include padding */
+}
+
+#post-creation textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#post-creation button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#post-creation button:hover {
+    background-color: #2980b9;
+}
+
+/* Blog Post Styling */
 .blog-post {
-    border: 1px solid #ddd;
+    border: 1px solid #e0e0e0;
     padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 5px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    position: relative;
+}
+
+.blog-post h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 5px;
+}
+
+.delete-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background-color 0.3s;
+}
+
+.delete-button:hover {
+    background-color: #c0392b;
+}
+
+footer {
+    text-align: center;
+    padding: 1em;
+    color: #777;
+    font-size: 0.9em;
 }
