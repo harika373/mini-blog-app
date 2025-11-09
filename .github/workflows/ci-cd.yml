@@ -1,0 +1,58 @@
+name: CI/CD Pipeline for Mini Blog
+
+# 1. Trigger: Run this workflow on every push to the 'main' branch
+on:
+  push:
+    branches:
+      - main 
+
+# Define two jobs: build-and-test (CI) and deploy (CD)
+jobs:
+  # 2. Continuous Integration (CI) Job: Build and Test
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Checkout code
+        # Uses a standard action to download your repository code
+        uses: actions/checkout@v4
+
+      - name: ⚙️ Setup Node.js (Required for 'npm install' and 'npm test')
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 📦 Install Dependencies
+        # Installs Jest and any other dependencies listed in package.json
+        run: npm install
+
+      - name: ✅ Run Unit Tests (CI Gate)
+        # This is the critical stage: if tests fail, the workflow stops here!
+        run: npm test
+
+      - name: 📄 Upload Artifact (Prepare for Deployment)
+        # Uploads the entire project directory (all static files) as a deployment artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './' # The root directory contains index.html and script.js
+
+  # 3. Continuous Deployment (CD) Job: Deployment
+  deploy:
+    # This job MUST wait for the 'build-and-test' job to succeed.
+    needs: build-and-test 
+    
+    # Required permissions for GitHub Pages deployment
+    permissions:
+      pages: write 
+      id-token: write 
+      
+    # Environment definition for tracking deployments
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+      
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚀 Deploy to GitHub Pages
+        id: deployment
+        # Uses a standard action to take the artifact and publish it
+        uses: actions/deploy-pages@v4
